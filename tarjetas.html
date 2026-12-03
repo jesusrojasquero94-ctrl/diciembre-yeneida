@@ -64,7 +64,7 @@ async function dibujar(t, i, total, sello) {
   c.save(); c.shadowColor = "rgba(0,0,0,.28)"; c.shadowBlur = 50; c.shadowOffsetY = 24; redondo(c, fx, fy, fw, fh, 30); c.fillStyle = t.bg; c.fill(); c.restore();
   c.save(); redondo(c, fx, fy, fw, fh, 30); c.clip();
   const esc = Math.max(fw / img.width, fh / img.height), iw = img.width * esc, ih = img.height * esc;
-  c.drawImage(img, fx + (fw - iw) / 2, fy + (fh - ih) * 0.62, iw, ih); c.restore();
+  c.drawImage(img, fx + (fw - iw) / 2, fy + (fh - ih) * 0.32, iw, ih); c.restore();
   // Titular
   c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = t.tx;
   let size = 104; c.font = `650 ${size}px Fraunces`;

@@ -1,5 +1,5 @@
-const VERSION = "adviento-v3";
-const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono.svg", "icono-192.png", "icono-512.png", "apple-touch-icon.png", "fuentes/fraunces-latin-wght-normal.woff2", "fuentes/fraunces-latin-wght-italic.woff2", "fuentes/nunito-latin-400-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-800-normal.woff2"];
+const VERSION = "adviento-v4";
+const ARCHIVOS = ["./", "index.html", "escenas.js", "manifest.webmanifest", "icono.svg", "icono-192.png", "icono-512.png", "apple-touch-icon.png", "fuentes/fraunces-latin-wght-normal.woff2", "fuentes/fraunces-latin-wght-italic.woff2", "fuentes/nunito-latin-400-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-800-normal.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

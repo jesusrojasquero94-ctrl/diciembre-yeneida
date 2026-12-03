@@ -161,6 +161,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hoja p{font-size:17px;line-height:1.6;margin-bottom:12px;color:#4a2430}
 .hoja .grande{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--vino-2)}
 .hoja .firma{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--vino-2);margin-top:6px;text-align:right}
+.foto{margin:2px 0 16px;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:52svh;background:linear-gradient(135deg,#f6e6dc,#f3d3d8);box-shadow:0 12px 28px rgba(58,22,34,.2)}.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;animation:entra .5s ease both}
 .ilustra{margin:2px 0 16px}.ilustra svg{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 24px rgba(58,22,34,.18)}
 .vale{border:2px dashed var(--vino-2);border-radius:18px;padding:18px;margin:6px 0 14px;background:linear-gradient(135deg,#fff3dc,#ffe2e6);position:relative;text-align:center}
 .vale::before,.vale::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--papel);transform:translateY(-50%)}
@@ -436,6 +437,8 @@ const DIAS = {
   31: { tipo: "especial", ancha: true, icono: "🍇", titulo: "12 uvas, 12 deseos", cuerpo: ["Te dejo 12 deseos para ti:"], deseos: ["Que tengas salud, muchísima.", "Que tu pancita se porte bien todo el año.", "Que tus proyectos crezcan.", "Que te rías todos los días.", "Que tu familia esté bien.", "Que nunca te falte la fe.", "Que viajes mucho.", "Que sigas siendo tú.", "Que me sigas regañando.", "Que yo te haga caso (a veces).", "Que te sobren motivos para sonreír.", "Que 2027 sea tu mejor año."], cierre: "¡Feliz 2027, princesa!" }
 };
 
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1Wf/";
+const FOTOS = {agua: "hf_20261203_210325_f82bddb4-15d1-4639-a7d2-e7fb4631f0ef", dormir: "hf_20261203_210440_8c97828d-fd75-4472-9553-c6efc32c3611", te: "hf_20261203_210525_f3495918-7bed-4621-9bd2-43e90385f5b8", calma: "hf_20261203_210531_c5099af2-daa4-477f-8fa0-a7239566e627", orgullo: "hf_20261203_210536_8d293b6a-3f65-47f7-95a0-25fbdcefa1f4", abrazo: "hf_20261203_210555_8635f36e-ad10-4913-988c-414a414a2b78", arbol: "hf_20261203_210601_385776ab-c68e-4b44-9b75-06c7f16738fb", regalo: "hf_20261203_210606_9c5f5db3-4295-4fa8-b190-9ef43ca3edd3"};
 const TIPOS = { nota: "✉️ Una nota", razon: "🌼 Algo que me gusta de ti", especial: "⭐ Día especial", pregunta: "💭 Pregunta del día", cuidado: "🫖 Cuídate", vale: "🎟️ Un vale", cancion: "🎶 Canción", reto: "🎯 Reto", inocente: "🤡 Día de los Inocentes", orgullo: "🏅 Para que lo sepas" };
 const COLORES = [["#fbf3e6", "#3a1622"], ["#f3a3ad", "#3a1622"], ["#1f5140", "#fbf3e6", 1], ["#e9b95f", "#3a1622"], ["#6b1d36", "#fbf3e6", 1], ["#ffd3d8", "#3a1622"]];
 const DECO = ["❄", "✦", "♥", "✧", "❅", "★"];
@@ -578,7 +581,15 @@ function abrirHoja(d) {
   h.appendChild(el("div", { class: "dia" }, `${d} de diciembre`));
   h.appendChild(el("span", { class: "tipo" }, info.tipo === "razon" ? `🌼 Algo que me gusta de ti #${info.n}` : TIPOS[info.tipo]));
 
-  if (info.ilustra && window.escena) h.appendChild(el("div", { class: "ilustra" }, window.escena(info.ilustra)));
+  if (info.ilustra && FOTOS[info.ilustra]) {
+    const fig = el("div", { class: "foto" });
+    const im = new Image();
+    im.alt = "El pingüino de diciembre"; im.decoding = "async";
+    im.src = CDN + FOTOS[info.ilustra] + "_min.webp";
+    im.onload = () => { const hd = new Image(); hd.onload = () => { im.src = hd.src; }; hd.src = CDN + FOTOS[info.ilustra] + ".png"; };
+    im.onerror = () => { if (window.escena) fig.outerHTML = `<div class="ilustra">${window.escena(info.ilustra)}</div>`; };
+    fig.appendChild(im); h.appendChild(fig);
+  } else if (info.ilustra && window.escena) h.appendChild(el("div", { class: "ilustra" }, window.escena(info.ilustra)));
   if (info.tipo === "razon") {
     h.appendChild(el("p", { class: "grande" }, `«${info.frase}»`));
   } else if (info.titulo && info.tipo !== "vale") {

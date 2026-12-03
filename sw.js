@@ -1,4 +1,4 @@
-const VERSION = "adviento-v4";
+const VERSION = "adviento-v5";
 const ARCHIVOS = ["./", "index.html", "escenas.js", "manifest.webmanifest", "icono.svg", "icono-192.png", "icono-512.png", "apple-touch-icon.png", "fuentes/fraunces-latin-wght-normal.woff2", "fuentes/fraunces-latin-wght-italic.woff2", "fuentes/nunito-latin-400-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-800-normal.woff2"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,8 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request).then(r => {
-      if (r.ok && new URL(e.request.url).origin === location.origin) {
+      const url = new URL(e.request.url);
+      if (r.ok && (url.origin === location.origin || url.hostname.endsWith("cloudfront.net"))) {
         const copia = r.clone();
         caches.open(VERSION).then(c => c.put(e.request, copia));
       }

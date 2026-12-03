@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tarjetas de apoyo · Diciembre</title>
+<style>
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Nunito";src:url(fuentes/nunito-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Nunito";src:url(fuentes/nunito-latin-800-normal.woff2) format("woff2");font-weight:800}
+body{margin:0;background:#1d0911;color:#fbf3e6;font-family:Nunito,system-ui,sans-serif;padding:24px}
+h1{font-family:Fraunces,serif;font-weight:700;margin:0 0 6px}
+p{color:#d9b9ae;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.t{background:#2a0d18;border-radius:18px;padding:12px}
+.t img{width:100%;display:block;border-radius:10px}
+.b{display:flex;gap:8px;margin-top:10px}
+.b button,.b a{flex:1;min-height:44px;border:0;border-radius:99px;font:800 15px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.b button{background:#f3a3ad;color:#3a1622}.b a{background:#fbf3e6;color:#3a1622}
+#estado{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fbf3e6;color:#3a1622;padding:10px 18px;border-radius:99px;font-weight:800;opacity:0;transition:opacity .3s}
+</style>
+</head>
+<body>
+<h1>Tarjetas de apoyo</h1>
+<p>8 tarjetas 1080×1350 para WhatsApp o estados. «Copiar» la deja lista para pegar en un chat; «Descargar» la guarda.</p>
+<div class="grid" id="grid"></div>
+<div id="estado"></div>
+<script>
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3KKbbKCHoIoKVE878Rigng0b1Wf/";
+const T = [
+  { f: "hf_20261203_210440_8c97828d-fd75-4472-9553-c6efc32c3611", n: "Descansa", a: "Descansa,", b: "princesa.", nota: "El mundo puede esperar hasta mañana.", bg: "#1d1736", tx: "#fbf3e6", ac: "#f6d995" },
+  { f: "hf_20261203_210325_f82bddb4-15d1-4639-a7d2-e7fb4631f0ef", n: "Agua", a: "Toma", b: "agüita.", nota: "Pequeños hábitos, gran diferencia.", bg: "#f7ece4", tx: "#3a1622", ac: "#6b1d36" },
+  { f: "hf_20261203_210525_f3495918-7bed-4621-9bd2-43e90385f5b8", n: "Tecito", a: "Un tecito", b: "y mucha calma.", nota: "Tu pancita primero, siempre.", bg: "#f3e2cc", tx: "#3a1622", ac: "#9a3b22" },
+  { f: "hf_20261203_210531_c5099af2-daa4-477f-8fa0-a7239566e627", n: "Respira", a: "Respira", b: "profundo.", nota: "Lo estás haciendo muy bien.", bg: "#e3eee7", tx: "#173b2f", ac: "#2f7058" },
+  { f: "hf_20261203_210536_8d293b6a-3f65-47f7-95a0-25fbdcefa1f4", n: "Orgullo", a: "Estoy orgulloso", b: "de ti.", nota: "De lo que haces y de cómo lo haces.", bg: "#341020", tx: "#fbf3e6", ac: "#e9b95f" },
+  { f: "hf_20261203_210555_8635f36e-ad10-4913-988c-414a414a2b78", n: "Abrazo", a: "Un abrazo", b: "de pingüino.", nota: "Para los días largos.", bg: "#f8dde1", tx: "#3a1622", ac: "#a3203f" },
+  { f: "hf_20261203_210601_385776ab-c68e-4b44-9b75-06c7f16738fb", n: "Nochebuena", a: "Feliz", b: "Nochebuena.", nota: "Que la disfrutes con calma.", bg: "#14362b", tx: "#fbf3e6", ac: "#e9b95f" },
+  { f: "hf_20261203_210606_9c5f5db3-4295-4fa8-b190-9ef43ca3edd3", n: "Navidad", a: "Feliz Navidad,", b: "princesa.", nota: "Salud y paz para ti.", bg: "#86182f", tx: "#fff6e8", ac: "#f6d995" }
+];
+const W = 1080, H = 1350, M = 96;
+const alpha = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const cargar = src => new Promise((ok, mal) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+function redondo(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+
+async function dibujar(t, i, total, sello) {
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  c.fillStyle = t.bg; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W / 2, 0, 0, W / 2, 0, 760); g.addColorStop(0, "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = alpha(t.tx, .22); c.lineWidth = 1.5; redondo(c, 44, 44, W - 88, H - 88, 34); c.stroke();
+  // Cabecera
+  c.font = "800 21px Nunito"; c.letterSpacing = "4.5px"; c.textBaseline = "middle";
+  c.fillStyle = alpha(t.tx, .7); c.textAlign = "left"; c.fillText("DICIEMBRE · ", M, 112);
+  const w1 = c.measureText("DICIEMBRE · ").width; c.fillStyle = t.ac; c.fillText("PARA MI PRINCESA", M + w1, 112);
+  c.fillStyle = alpha(t.tx, .7); c.textAlign = "right"; c.fillText(`${String(i).padStart(2, "0")} / ${String(total).padStart(2, "0")}`, W - M, 112);
+  c.letterSpacing = "0px";
+  c.fillStyle = alpha(t.tx, .18); c.fillRect(M, 142, W - 2 * M, 1.5);
+  // Foto
+  const img = await cargar(CDN + t.f + ".png");
+  const fx = M, fy = 180, fw = W - 2 * M, fh = 640;
+  c.save(); c.shadowColor = "rgba(0,0,0,.28)"; c.shadowBlur = 50; c.shadowOffsetY = 24; redondo(c, fx, fy, fw, fh, 30); c.fillStyle = t.bg; c.fill(); c.restore();
+  c.save(); redondo(c, fx, fy, fw, fh, 30); c.clip();
+  const esc = Math.max(fw / img.width, fh / img.height), iw = img.width * esc, ih = img.height * esc;
+  c.drawImage(img, fx + (fw - iw) / 2, fy + (fh - ih) * 0.62, iw, ih); c.restore();
+  // Titular
+  c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = t.tx;
+  let size = 104; c.font = `650 ${size}px Fraunces`;
+  while (c.measureText(t.a).width > fw && size > 70) { size -= 4; c.font = `650 ${size}px Fraunces`; }
+  c.letterSpacing = "-2px"; c.fillText(t.a, M, 940);
+  c.fillStyle = t.ac; c.font = `italic 420 ${size}px Fraunces`; c.fillText(t.b, M, 940 + size * 0.98);
+  c.letterSpacing = "0px";
+  c.fillStyle = alpha(t.tx, .78); c.font = "600 34px Nunito"; c.fillText(t.nota, M, 940 + size * 0.98 + 66);
+  // Pie
+  c.fillStyle = t.ac; c.font = "italic 500 38px Fraunces"; c.fillText("— El necio", M, H - 128);
+  c.fillStyle = alpha(t.tx, .55); c.font = "800 17px Nunito"; c.letterSpacing = "3.5px"; c.fillText("YENEIDA.QIUAGENCY.COM", M, H - 94); c.letterSpacing = "0px";
+  c.save(); redondo(c, W - M - 86, H - 92 - 86, 86, 86, 22); c.clip(); c.drawImage(sello, W - M - 86, H - 92 - 86, 86, 86); c.restore();
+  return cv;
+}
+
+function estado(m) { const e = document.getElementById("estado"); e.textContent = m; e.style.opacity = 1; setTimeout(() => e.style.opacity = 0, 2200); }
+
+(async () => {
+  await document.fonts.load("650 100px Fraunces"); await document.fonts.load("italic 420 100px Fraunces");
+  await document.fonts.load("800 20px Nunito"); await document.fonts.load("600 20px Nunito");
+  const sello = await cargar("apple-touch-icon.png");
+  const grid = document.getElementById("grid");
+  window.__lienzos = [];
+  for (const [k, t] of T.entries()) {
+    const cv = await dibujar(t, k + 1, T.length, sello);
+    window.__lienzos.push(cv);
+    const url = cv.toDataURL("image/jpeg", 0.92);
+    const card = document.createElement("div"); card.className = "t";
+    card.innerHTML = `<img alt="${t.n}" src="${url}"><div class="b"><button type="button" data-k="${k}">Copiar</button><a download="${String(k + 1).padStart(2, "0")} ${t.n}.jpg" href="${url}">Descargar</a></div>`;
+    grid.appendChild(card);
+  }
+  grid.addEventListener("click", async e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    const cv = window.__lienzos[+b.dataset.k];
+    try {
+      const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      estado("Copiada ✓ Pégala en el chat");
+    } catch (err) { estado("No se pudo copiar: usa Descargar"); }
+  });
+  document.body.dataset.listo = "1";
+})();
+</script>
+</body>
+</html>

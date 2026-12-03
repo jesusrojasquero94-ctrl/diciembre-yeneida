@@ -37,7 +37,8 @@
   const fondo = (a, b, id) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" rx="22" fill="url(#${id})"/>`;
   const estrellas = (pts, col = "#fff5eb") => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity=".8"/>`).join("");
   const corazones = (pts) => pts.map(([x, y, s, c]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 4 c-6 -7 -14 -1 -9 5 l9 8 l9 -8 c5 -6 -3 -12 -9 -5z" fill="${c || "#e6455f"}"/>`).join("");
-  const texto = (t, x, y, col, size = 22, it = true) => `<text x="${x}" y="${y}" fill="${col}" font-family="Fraunces, Georgia, serif" font-style="${it ? "italic" : "normal"}" font-weight="700" font-size="${size}" text-anchor="middle">${t}</text>`;
+  let SIN_TEXTO = false;
+  const texto = (t, x, y, col, size = 22, it = true) => SIN_TEXTO ? "" : `<text x="${x}" y="${y}" fill="${col}" font-family="Fraunces, Georgia, serif" font-style="${it ? "italic" : "normal"}" font-weight="700" font-size="${size}" text-anchor="middle">${t}</text>`;
 
   const ESCENAS = {
     dormir: () => `${fondo("#2b2350", "#4d1528", "gd")}
@@ -92,9 +93,13 @@
       ${texto("¡Feliz Navidad!", 160, 190, "#fff6d8", 18)}`
   };
 
-  function escena(nombre) {
+  function escena(nombre, opts = {}) {
     const f = ESCENAS[nombre];
-    return f ? `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: ${nombre}">${f()}</svg>` : "";
+    if (!f) return "";
+    SIN_TEXTO = !!opts.sinTexto;
+    const out = `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: ${nombre}">${f()}</svg>`;
+    SIN_TEXTO = false;
+    return out;
   }
   global.escena = escena;
   global.ESCENAS_LISTA = Object.keys(ESCENAS);

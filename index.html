@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Diciembre de Yeneida</title>
-<meta name="description" content="Un calendario de Adviento hecho a mano, con cariño (y un poquito de desobediencia).">
+<meta name="description" content="Un calendario de Adviento hecho a mano (con un poquito de desobediencia).">
 <meta name="theme-color" content="#2a0d18">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -208,8 +208,8 @@ textarea:focus,.opcion:focus-visible,.btn:focus-visible{outline:3px solid var(--
     </header>
     <div class="rejilla" id="rejilla"></div>
     <footer class="pie">
-      <a class="btn rosa megusto" id="meGusto" target="_blank" rel="noopener">💌 Dile a tu necio si te gustó</a>
-      <div class="firma">Hecho a mano por tu necio 🐧</div>
+      <a class="btn rosa megusto" id="meGusto" target="_blank" rel="noopener">💬 Cuéntale al necio si te gustó</a>
+      <div class="firma">Hecho a mano por el necio 🐧</div>
       <div>Diciembre 2026 · Cero bolívares gastados (técnicamente)</div>
       <button type="button" id="verIntro">Ver la presentación otra vez</button>
     </footer>
@@ -247,7 +247,7 @@ textarea:focus,.opcion:focus-visible,.btn:focus-visible{outline:3px solid var(--
    Si queda vacío, los botones abren WhatsApp para que ella elija tu chat. */
 const WA = "";
 const ANIO = 2026;
-const FIRMA = "— Tu necio 🐧";
+const FIRMA = "— El necio 🐧";
 
 /* ===== Almacenamiento seguro ===== */
 const mem = {};
@@ -277,7 +277,7 @@ const waLink = t => "https://wa.me/" + (WA || "") + "?text=" + encodeURIComponen
 const ytLink = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
-function corazones(x, y, n = 16, set = ["💗","💖","❤️","✨","🎄","💝"]) {
+function corazones(x, y, n = 16, set = ["✨","🎄","❄️","💗","⭐","🎁"]) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   for (let i = 0; i < n; i++) {
     const c = el("span", { class: "corazon", "aria-hidden": "true" }, set[i % set.length]);
@@ -314,13 +314,13 @@ const centro = n => { const r = n.getBoundingClientRect(); return [r.left + r.wi
 
 /* ===== Presentación con preguntas ===== */
 const PASOS = [
-  { pinguino: true, etiqueta: "Para ti, mi princesa", titulo: "Hola, <em>Yeneida</em>", texto: "Antes de abrir tu regalo, tengo que hacerte unas preguntitas. Responde con sinceridad (igual ya me sé las respuestas 😏).", botones: [{ t: "Ok, pregunta 🙄", c: "rosa" }] },
+  { pinguino: true, etiqueta: "Un detallito para ti", titulo: "Hola, <em>Yeneida</em>", texto: "Antes de abrir tu regalo, tengo que hacerte unas preguntitas. Responde con sinceridad (igual creo que ya me sé las respuestas 😏).", botones: [{ t: "Ok, pregunta 🙄", c: "rosa" }] },
   { etiqueta: "Pregunta #1", titulo: "¿Te molestas si no te hago caso?", botones: [{ t: "Sii", r: "Eso pensé. Me lo dijiste hoy a las <b>2:21 p.m.</b> y yo lo anoté 📝" }, { t: "Sí, mucho 😤", c: "rosa", r: "Ok, ok… anotado. Me lo dijiste hoy a las <b>2:21 p.m.</b> 📝" }] },
   { etiqueta: "Pregunta #2", titulo: "¿Recuerdas qué me dijiste cuando te dije que te haría un calendario?", botones: [{ t: "«Quédate tranquilo»", r: "Exacto. Y luego remataste con: <b>«Hazme caso»</b> 💬" }, { t: "«Hazme caso»", c: "rosa", r: "Exacto. Primero <b>«No, quédate tranquilo»</b> y después <b>«Hazme caso»</b> 💬" }] },
   { etiqueta: "Confesión", titulo: "Bueno… técnicamente <em>no te hice caso</em> 🙈", cita: "«Soy muy necio.» —yo, hoy, 11:21 a.m.", texto: "Y tú me lo confirmaste: desobediente de paso.", botones: [{ t: "Desobediente de paso 😒", c: "oro" }] },
-  { etiqueta: "En mi defensa", titulo: "Tengo argumentos, señoría", lista: ["Este calendario no costó <b>nada</b>. Cero gastos. Cumplí con lo que me pediste… más o menos 😇", "Lo hice yo, pensando en ti en cada cuadrito.", "Me pediste que cuidara el bolsillo, no que dejara de consentirte."], botones: [{ t: "Mmm ok", c: "rosa" }] },
+  { etiqueta: "En mi defensa", titulo: "Tengo argumentos, señoría", lista: ["Este calendario no costó <b>nada</b>. Cero gastos. Cumplí con lo que me pediste… más o menos 😇", "Lo hice yo, cuadrito por cuadrito.", "Me pediste que cuidara el bolsillo, no que dejara de tener detalles 😌"], botones: [{ t: "Mmm ok", c: "rosa" }] },
   { etiqueta: "Pregunta #3", titulo: "Entonces… ¿me perdonas por no hacerte caso?", perdon: true },
-  { pinguino: true, etiqueta: "Trato hecho", titulo: "Gracias, <em>princesa</em> 💗", texto: "Prometo que en todo lo demás, al final mandas tú.", sub: "(En algunas cosas 😌)", botones: [{ t: "Abrir mi calendario 🎁", c: "oro", fin: true }, { t: "🎶 Ponle música: «Una vez más»", c: "fantasma", url: ytLink("Una vez más Calle Ciega") }] }
+  { pinguino: true, etiqueta: "Listo", titulo: "Trato <em>hecho</em> 🤝", texto: "Prometo que en todo lo demás, al final mandas tú.", sub: "(En algunas cosas 😌)", botones: [{ t: "Abrir mi calendario 🎁", c: "oro", fin: true }, { t: "🎶 Ponle música: «Una vez más»", c: "fantasma", url: ytLink("Una vez más Calle Ciega") }] }
 ];
 
 function pintarPaso(i) {
@@ -338,7 +338,7 @@ function pintarPaso(i) {
   const siguiente = () => i + 1 < PASOS.length ? pintarPaso(i + 1) : entrarCalendario(true);
 
   if (p.perdon) {
-    const si = el("button", { class: "btn rosa", type: "button" }, "Sí, te perdono 💗");
+    const si = el("button", { class: "btn rosa", type: "button" }, "Sí, te perdono 😌");
     const no = el("button", { class: "btn fantasma", type: "button", id: "btnNo" }, "No");
     let huidas = 0;
     const huir = e => {
@@ -384,40 +384,40 @@ function pintarPaso(i) {
 
 /* ===== Contenido de los 31 días ===== */
 const DIAS = {
-  1: { tipo: "cancion", icono: "🎶", titulo: "Empezamos tarde (por tu culpa 😌)", cancion: { t: "Una vez más", a: "Calle Ciega" }, cuerpo: ["Este cuadrito debía abrirse el 1 de diciembre… pero alguien me dijo «quédate tranquilo».", "Así que lo abres con un par de días de retraso, y con la canción que sé que te gusta. Dale play y bienvenida a tu diciembre, princesa."] },
-  2: { tipo: "razon", icono: "💌", n: 1, frase: "Te preocupas por mí incluso cuando yo no me preocupo por mí.", cuerpo: ["Me dijiste que me saltara lo de las flores porque tengo compromisos. ¿Quién hace eso? Tú. Por eso."] },
-  3: { tipo: "especial", ancha: true, icono: "🙈", titulo: "3 de diciembre: el día del «hazme caso»", cuerpo: ["Hoy me escribiste: «No, quédate tranquilo. Hazme caso.» Te pregunté si te molestabas si no te hacía caso y me dijiste «Sii».", "Bueno… aquí está la prueba de mi desobediencia. Perdóname técnicamente. Emocionalmente, no me arrepiento ni un poquito."], vale: { t: "Un día entero en el que te hago caso en TODO", v: "Válido cuando tú digas. Sin peros." } },
-  4: { tipo: "pregunta", icono: "💭", titulo: "¿Qué fue lo primero que pensaste de mí?", abierta: true, pista: "Sé sincera… aguanto (creo)." },
+  1: { tipo: "cancion", icono: "🎶", titulo: "Empezamos tarde (por tu culpa 😌)", cancion: { t: "Una vez más", a: "Calle Ciega" }, cuerpo: ["Este cuadrito debía abrirse el 1 de diciembre… pero alguien me dijo «quédate tranquilo».", "Así que lo abres con un par de días de retraso… y con una canción que sé que te gusta. Dale play y bienvenida a tu diciembre."] },
+  2: { tipo: "razon", icono: "🌼", n: 1, frase: "Te preocupas por los demás, aunque no te lo pidan.", cuerpo: ["Me dijiste que me saltara lo de las flores porque tengo compromisos. Poca gente hace eso. Se nota y se agradece."] },
+  3: { tipo: "especial", ancha: true, icono: "🙈", titulo: "3 de diciembre: el día del «hazme caso»", cuerpo: ["Hoy me escribiste: «No, quédate tranquilo. Hazme caso.» Te pregunté si te molestabas si no te hacía caso y me dijiste «Sii».", "Bueno… aquí está la prueba de mi desobediencia. Perdóname técnicamente. Del resto, no me arrepiento ni un poquito 😅"], vale: { t: "Un día entero en el que te hago caso en TODO", v: "Válido cuando tú digas. Sin peros." } },
+  4: { tipo: "pregunta", icono: "💭", titulo: "¿Qué fue lo primero que pensaste de mí? (Sé sincera, aguanto… creo)", abierta: true, pista: "Prometo no ofenderme. Mucho." },
   5: { tipo: "cuidado", icono: "🫖", titulo: "Hoy te toca cuidarte", cuerpo: ["No me gusta que te sientas mal. Hoy tu única tarea es esta lista. El pingüino supervisor está vigilando 🐧"], lista: ["Tomé suficiente agua 💧", "Comí a mi hora 🍽️", "Descansé un ratico 😴"] },
-  6: { tipo: "vale", icono: "🐧", titulo: "Un abrazo de pingüino", vale: { t: "Un abrazo de pingüino (de los largos, sin soltar)", v: "Como el del sticker, pero de verdad." } },
-  7: { tipo: "cancion", icono: "🎶", titulo: "Canción del día", cancion: { t: "Mi persona favorita", a: "Alejandro Sanz & Camila Cabello" }, cuerpo: ["Escúchala y adivina quién es la mía."] },
-  8: { tipo: "nota", icono: "🕯️", titulo: "Día de la Inmaculada", cuerpo: ["Hoy le pido a Dios por ti: salud, paz y que todo lo que estás construyendo salga bonito.", "Dios mediante, como decimos."] },
-  9: { tipo: "pregunta", icono: "✈️", titulo: "Si mañana pudiéramos irnos a cualquier parte del mundo, ¿a dónde me llevas?", abierta: true, pista: "Tú eliges. Yo cargo las maletas." },
+  6: { tipo: "vale", icono: "🐧", titulo: "Un abrazo de pingüino", vale: { t: "Un abrazo de pingüino", v: "Como el del sticker de «abraso». Canjeable cuando nos veamos." } },
+  7: { tipo: "cancion", icono: "🎶", titulo: "Canción del día", cancion: { t: "Feliz Navidad", a: "José Feliciano" }, cuerpo: ["Para ir entrando en modo diciembre. Imposible no cantarla."] },
+  8: { tipo: "nota", icono: "🕯️", titulo: "Día de la Inmaculada", cuerpo: ["Hoy le pido a Dios por ti: salud, paz y que todo lo que estás haciendo salga bonito.", "Dios mediante, como decimos."] },
+  9: { tipo: "pregunta", icono: "✈️", titulo: "Si mañana pudieras irte a cualquier parte del mundo, ¿a dónde irías?", abierta: true, pista: "Sin pensar en presupuesto (eso es lo tuyo, no lo mío 😅)." },
   10: { tipo: "reto", icono: "📸", titulo: "Reto del día", reto: "Mándame una foto de lo que estés viendo justo ahora. Sin filtros, sin excusas.", hecho: "Reto cumplido: ahí va la foto 📸" },
-  11: { tipo: "razon", icono: "☀️", n: 2, frase: "Tu «Buen diiiaa!» me arregla la mañana.", cuerpo: ["Así, con todas las íes."] },
-  12: { tipo: "vale", icono: "🍝", titulo: "Una cena hecha por mí", vale: { t: "Una cena hecha por mí", v: "Tú eliges el menú. Yo prometo no quemar nada (mucho)." } },
-  13: { tipo: "pregunta", icono: "🎁", titulo: "¿Cuál es tu recuerdo favorito de Navidad de cuando eras niña?", abierta: true, pista: "Quiero conocer a la Yeneida chiquita." },
-  14: { tipo: "cuidado", icono: "🌙", titulo: "Respira", cuerpo: ["Diciembre es intenso para todos. Hoy tienes permiso de no ser productiva por una hora. Yo me encargo de extrañarte mientras tanto."], lista: ["Me tomé una hora para mí 🛋️", "Dejé el teléfono un ratico 📵", "Respiré profundo tres veces 🌬️"] },
+  11: { tipo: "razon", icono: "☀️", n: 2, frase: "Tu «Buen diiiaa!» le cambia la cara a cualquier mañana.", cuerpo: ["Así, con todas las íes."] },
+  12: { tipo: "vale", icono: "🍝", titulo: "Un cafecito", vale: { t: "Un cafecito (o un tequeño, tú decides)", v: "Para cuando tengas un rato libre." } },
+  13: { tipo: "pregunta", icono: "🎁", titulo: "¿Cuál es tu recuerdo favorito de Navidad de cuando eras niña?", abierta: true, pista: "Cuéntame, quiero conocer a la Yeneida chiquita." },
+  14: { tipo: "cuidado", icono: "🌙", titulo: "Respira", cuerpo: ["Diciembre es intenso para todos. Hoy tienes permiso oficial de no ser productiva por una hora."], lista: ["Me tomé una hora para mí 🛋️", "Dejé el teléfono un ratico 📵", "Respiré profundo tres veces 🌬️"] },
   15: { tipo: "cancion", icono: "🫏", titulo: "Canción del día", cancion: { t: "El burrito sabanero", a: "Hugo Blanco" }, cuerpo: ["Ya empezó la temporada. Imposible no cantarla, ¿o no?"] },
-  16: { tipo: "nota", icono: "⛪", titulo: "Hoy empiezan las misas de aguinaldo", cuerpo: ["Que cada madrugada de estas te encuentre con fe, con paz… y conmigo pensándote."] },
+  16: { tipo: "nota", icono: "⛪", titulo: "Hoy empiezan las misas de aguinaldo", cuerpo: ["Que cada madrugada de estas te encuentre con fe y con paz."] },
   17: { tipo: "reto", icono: "😊", titulo: "Reto del día", reto: "Cuéntame tres cosas que te hicieron sonreír hoy. Si una soy yo, gano puntos.", hecho: "Ahí van mis 3 sonrisas de hoy 😊" },
   18: { tipo: "vale", icono: "🏆", titulo: "Un vale peligroso", vale: { t: "Ganar una discusión automáticamente", v: "Úsalo con sabiduría 😏" } },
-  19: { tipo: "pregunta", icono: "🫔", titulo: "La pregunta más importante del mes: ¿la hallaca de tu casa o la de la mía?", opciones: [{ t: "La de mi casa, obvio", r: "Lo sabía. Acepto la derrota… hasta que pruebes la de mi casa 😌" }, { t: "La tuya 🙄", r: "¡Lo sabía! Esto queda por escrito 📝" }, { t: "Las dos, no peleemos", r: "Diplomática. Por eso me encantas." }] },
-  20: { tipo: "razon", icono: "🔥", n: 3, frase: "Me dices las cosas de frente.", cuerpo: ["Aunque sea «desobediente de paso». Y eso me hace querer ser mejor."] },
-  21: { tipo: "nota", icono: "🌅", titulo: "El día más corto del año", cuerpo: ["Hoy el sol se va temprano. Y aun así, el día se me hace largo si no te escribo."] },
-  22: { tipo: "vale", icono: "🍿", titulo: "Tarde de película", vale: { t: "Una tarde de película", v: "Tú eliges la peli, yo pongo las cotufas y no me quejo." } },
-  23: { tipo: "pregunta", icono: "📝", titulo: "Según tú, ¿en qué cosas mando yo?", abierta: true, pista: "Me dijiste «en algunas» y necesito la lista oficial." },
-  24: { tipo: "especial", ancha: true, icono: "🌟", titulo: "Nochebuena", cuerpo: ["Pan de jamón, gaitas, familia, abrazos… y yo deseándote la noche más bonita.", "Gracias por estar en mi año. Mañana temprano abre el 25 🎁"] },
-  25: { tipo: "especial", ancha: true, icono: "🎄", titulo: "Feliz Navidad, mi princesa", carta: true, cuerpo: ["Este mes no ha sido fácil para mí y tú lo sabes. Pero entre todo eso apareciste tú, preguntándome cómo estaba, diciéndome «ten fe, todo se va a solucionar», regañándome por gastar.", "No tengo mucho para dar este diciembre, pero tengo esto: tiempo, palabras y ganas de verte sonreír. Lo hice con mis manos, cuadrito por cuadrito.", "Feliz Navidad, Yeneida. Que el Niño Jesús te llene de salud y de paz."], vale: { t: "Un regalo sorpresa", v: "Sí, otro. Ya sabes que soy necio." } },
-  26: { tipo: "razon", icono: "🙏", n: 4, frase: "Cuando te dije que era un mes difícil, me dijiste: «ten fe, todo se va a solucionar».", cuerpo: ["Y tenías razón. Ya está pasando."] },
-  27: { tipo: "reto", icono: "🎙️", titulo: "Reto del día", reto: "Mándame una nota de voz diciendo mi nombre como si estuvieras brava. Y luego otra, como si no.", hecho: "Ahí van mis dos notas de voz 🎙️" },
-  28: { tipo: "inocente", ancha: true, icono: "🤡", titulo: "¡Inocente!", cuerpo: ["Este cuadrito estaba vacío…", "Mentira 😝"], vale: { t: "Un beso por cada broma que me aguantas", v: "Acumulables." } },
-  29: { tipo: "pregunta", icono: "🗓️", titulo: "¿Qué quieres que hagamos juntos en 2027?", abierta: true, pista: "Escríbelo y lo ponemos en la agenda." },
-  30: { tipo: "cuidado", icono: "🌷", titulo: "Antes de cerrar el año", cuerpo: ["Date crédito. Has hecho mucho más de lo que crees. Estoy orgulloso de ti."], lista: ["Me felicité por algo que logré este año ✨", "Perdoné algo que me pesaba 🕊️", "Le escribí a mi necio 💬"] },
-  31: { tipo: "especial", ancha: true, icono: "🍇", titulo: "12 uvas, 12 deseos", cuerpo: ["Te dejo los míos para ti:"], deseos: ["Que tengas salud, mucha.", "Que duermas bonito.", "Que tus proyectos crezcan.", "Que te rías todos los días.", "Que tu familia esté bien.", "Que nunca te falte la fe.", "Que viajemos juntos.", "Que sigas siendo tú.", "Que me sigas regañando.", "Que yo te haga caso (a veces).", "Que diciembre 2027 nos encuentre juntos.", "Que este sea nuestro año."], cierre: "Feliz 2027, princesa." }
+  19: { tipo: "pregunta", icono: "🫔", titulo: "La pregunta más importante del mes: ¿la hallaca de tu casa o la de la mía?", opciones: [{ t: "La de mi casa, obvio", r: "Lo sabía. Acepto la derrota… hasta que pruebes la de mi casa 😌" }, { t: "La tuya 🙄", r: "¡Lo sabía! Esto queda por escrito 📝" }, { t: "Las dos, no peleemos", r: "Muy diplomática. Respuesta aceptada 😅" }] },
+  20: { tipo: "razon", icono: "🔥", n: 3, frase: "Me dices las cosas de frente.", cuerpo: ["Aunque sea para decirme «desobediente de paso». Eso se valora."] },
+  21: { tipo: "nota", icono: "🌅", titulo: "El día más corto del año", cuerpo: ["Hoy el sol se va más temprano. Buena excusa para descansar antes de tiempo, ¿no?"] },
+  22: { tipo: "vale", icono: "🍿", titulo: "Recomendación de película", vale: { t: "Tú me recomiendas una película y yo la veo sin quejarme", v: "Y luego te doy mi reseña honesta 🍿" } },
+  23: { tipo: "pregunta", icono: "📝", titulo: "Según tú, ¿en qué cosas mando yo?", abierta: true, pista: "Me dijiste «en algunas» y necesito la lista oficial 📝" },
+  24: { tipo: "especial", ancha: true, icono: "🌟", titulo: "Nochebuena", cuerpo: ["Pan de jamón, hallacas, gaitas y familia. Que la pases muy bonito esta noche.", "Mañana temprano abre el 25 🎁"] },
+  25: { tipo: "especial", ancha: true, icono: "🎄", titulo: "¡Feliz Navidad, Yeneida!", cuerpo: ["Gracias por las conversaciones de este mes, por el «ten fe, todo se va a solucionar» y hasta por los regaños por gastar 😅", "Que el Niño Jesús te traiga salud, paz y muchas cosas bonitas."], vale: { t: "Un detallito sorpresa", v: "Sí, otro. Ya sabes que soy necio." } },
+  26: { tipo: "razon", icono: "🙏", n: 4, frase: "Cuando te conté que era un mes complicado, me dijiste: «ten fe, todo se va a solucionar».", cuerpo: ["Y tenías razón. Ya está pasando."] },
+  27: { tipo: "reto", icono: "🎙️", titulo: "Reto del día", reto: "Mándame una nota de voz diciendo «hazme caso» como si estuvieras brava. Y luego otra, como si no.", hecho: "Ahí van mis dos notas de voz 🎙️" },
+  28: { tipo: "inocente", ancha: true, icono: "🤡", titulo: "¡Inocente!", cuerpo: ["Este cuadrito estaba vacío…", "Mentira 😝"], vale: { t: "Un helado por aguantarme las bromas", v: "Acumulable con otros vales 😌" } },
+  29: { tipo: "pregunta", icono: "🗓️", titulo: "¿Qué es lo que más quieres lograr en 2027?", abierta: true, pista: "Escríbelo: lo que se escribe, se cumple." },
+  30: { tipo: "cuidado", icono: "🌷", titulo: "Antes de cerrar el año", cuerpo: ["Date crédito. Seguro hiciste mucho más de lo que crees este año."], lista: ["Me felicité por algo que logré este año ✨", "Perdoné algo que me pesaba 🕊️", "Le escribí al necio 💬"] },
+  31: { tipo: "especial", ancha: true, icono: "🍇", titulo: "12 uvas, 12 deseos", cuerpo: ["Te dejo 12 deseos para ti:"], deseos: ["Que tengas salud, mucha.", "Que duermas bonito.", "Que tus proyectos crezcan.", "Que te rías todos los días.", "Que tu familia esté bien.", "Que nunca te falte la fe.", "Que viajes mucho.", "Que sigas siendo tú.", "Que me sigas regañando.", "Que yo te haga caso (a veces).", "Que te sobren motivos para sonreír.", "Que 2027 sea tu mejor año."], cierre: "¡Feliz 2027!" }
 };
 
-const TIPOS = { nota: "✉️ Una nota", razon: "💗 Razón", especial: "⭐ Día especial", pregunta: "💭 Pregunta del día", cuidado: "🫖 Cuídate", vale: "🎟️ Un vale", cancion: "🎶 Canción", reto: "🎯 Reto", inocente: "🤡 Día de los Inocentes" };
+const TIPOS = { nota: "✉️ Una nota", razon: "🌼 Algo que me gusta de ti", especial: "⭐ Día especial", pregunta: "💭 Pregunta del día", cuidado: "🫖 Cuídate", vale: "🎟️ Un vale", cancion: "🎶 Canción", reto: "🎯 Reto", inocente: "🤡 Día de los Inocentes" };
 const COLORES = [["#fbf3e6", "#3a1622"], ["#f3a3ad", "#3a1622"], ["#1f5140", "#fbf3e6", 1], ["#e9b95f", "#3a1622"], ["#6b1d36", "#fbf3e6", 1], ["#ffd3d8", "#3a1622"]];
 const DECO = ["❄", "✦", "♥", "✧", "❅", "★"];
 const ETIQ = { 3: "El día del «hazme caso»", 24: "Nochebuena", 25: "Navidad", 28: "Día de los Inocentes", 31: "Año Nuevo" };
@@ -493,7 +493,7 @@ function tocarPuerta(b, d) {
   if (d > hasta) {
     b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
     const f = d - Math.max(hasta, 0);
-    const msgs = [`Paciencia, princesa… faltan ${f} día${f > 1 ? "s" : ""} 🐧`, "Sin trampa 😌 este todavía no.", "Hazme caso por esta vez 😏", `Ese se abre el ${d} de diciembre ❤️`];
+    const msgs = [`Paciencia… faltan ${f} día${f > 1 ? "s" : ""} 🐧`, "Sin trampa 😌 este todavía no.", "Hazme caso por esta vez 😏", `Ese se abre el ${d} de diciembre 🎄`];
     toast(msgs[d % msgs.length]);
     return;
   }
@@ -512,7 +512,7 @@ function abrirHoja(d) {
   const h = el("div", { class: "hoja" });
   h.appendChild(el("button", { class: "cerrar", type: "button", "aria-label": "Cerrar" }, "✕"));
   h.appendChild(el("div", { class: "dia" }, `${d} de diciembre`));
-  h.appendChild(el("span", { class: "tipo" }, info.tipo === "razon" ? `💗 Razón #${info.n} por la que me encantas` : TIPOS[info.tipo]));
+  h.appendChild(el("span", { class: "tipo" }, info.tipo === "razon" ? `🌼 Algo que me gusta de ti #${info.n}` : TIPOS[info.tipo]));
 
   if (info.tipo === "razon") {
     h.appendChild(el("p", { class: "grande" }, `«${info.frase}»`));
@@ -541,7 +541,7 @@ function abrirHoja(d) {
       c.addEventListener("click", () => {
         est[k] = !est[k]; guardar("check" + d, est);
         c.classList.toggle("ok", est[k]); c.setAttribute("aria-pressed", est[k]); c.querySelector(".caja").textContent = est[k] ? "✓" : "";
-        if (info.lista.every((_, j) => est[j])) { corazones(...centro(c), 14); toast("¡Así me gusta! Cuidándote 💗"); }
+        if (info.lista.every((_, j) => est[j])) { corazones(...centro(c), 14); toast("¡Así me gusta! Cuidándote ✨"); }
       });
       h.appendChild(c);
     });

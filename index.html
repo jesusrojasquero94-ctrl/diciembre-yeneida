@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Diciembre de Yeneida</title>
+<meta name="description" content="Un calendario de Adviento hecho a mano, con cariño (y un poquito de desobediencia).">
+<meta name="theme-color" content="#2a0d18">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Diciembre">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#2a0d18; --vino:#4d1528; --vino-2:#6b1d36;
+  --crema:#fbf3e6; --papel:#fff9ef; --tinta:#3a1622;
+  --oro:#e9b95f; --oro-2:#f6d995; --rosa:#f3a3ad; --rosa-2:#ffd3d8;
+  --pino:#1f5140; --pino-2:#2f7058;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans); color:var(--crema); background:var(--noche);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, #7a2340 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, #3b1022 0%, transparent 70%),
+    linear-gradient(180deg,#3a1121 0%, var(--noche) 55%, #1d0911 100%);
+  background-attachment:fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:0}
+.capa{position:relative;z-index:1}
+.oculto{display:none!important}
+
+/* ---------- Pingüino ---------- */
+.pinguino{width:120px;height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.pinguino .ala-d{transform-origin:78px 70px;animation:saludo 1.6s ease-in-out infinite}
+@keyframes saludo{0%,100%{transform:rotate(0)}30%{transform:rotate(-28deg)}60%{transform:rotate(-8deg)}}
+.pinguino .ojos{animation:parpadeo 4.5s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.pinguino .ojos{transform-origin:60px 52px}
+
+/* ---------- Presentación ---------- */
+#intro{min-height:100svh;display:grid;place-items:center;padding:calc(28px + var(--safe-t)) 22px calc(28px + var(--safe-b))}
+.tarjeta-intro{width:min(420px,100%);text-align:center}
+.paso{animation:entra .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.etiqueta{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-2);background:rgba(233,185,95,.12);border:1px solid rgba(233,185,95,.35);padding:6px 12px;border-radius:99px;margin-bottom:16px;font-weight:800}
+.intro-titulo{font-family:var(--serif);font-weight:700;font-size:clamp(30px,8.5vw,40px);line-height:1.08;margin-bottom:14px;letter-spacing:-.01em}
+.intro-titulo em{font-style:italic;color:var(--rosa)}
+.intro-texto{font-size:18px;line-height:1.5;color:#f5e6d6;margin:0 auto 10px;max-width:34ch}
+.intro-sub{font-size:15px;color:#d9b9ae;font-style:italic;margin-bottom:6px}
+.cita{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:var(--papel);background:rgba(255,255,255,.06);border-left:3px solid var(--rosa);padding:14px 16px;border-radius:12px;text-align:left;margin:14px 0}
+.lista-defensa{list-style:none;text-align:left;margin:16px 0 4px;display:grid;gap:10px}
+.lista-defensa li{background:rgba(255,249,239,.07);border:1px solid rgba(255,249,239,.12);padding:12px 14px 12px 44px;border-radius:14px;position:relative;font-size:16px;line-height:1.4}
+.lista-defensa li::before{content:attr(data-n);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--oro);color:var(--tinta);font-weight:800;font-size:13px;display:grid;place-items:center}
+.botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;position:relative;min-height:56px}
+.btn{min-height:52px;padding:0 24px;border-radius:99px;font-weight:800;font-size:17px;background:var(--crema);color:var(--tinta);box-shadow:0 6px 0 #c9a98f,0 12px 24px rgba(0,0,0,.25);transition:transform .12s ease, box-shadow .12s ease}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a98f,0 6px 12px rgba(0,0,0,.25)}
+.btn.rosa{background:var(--rosa);box-shadow:0 6px 0 #c76f7c,0 12px 24px rgba(0,0,0,.25)}
+.btn.rosa:active{box-shadow:0 2px 0 #c76f7c}
+.btn.oro{background:var(--oro);box-shadow:0 6px 0 #b98a35,0 12px 24px rgba(0,0,0,.25)}
+.btn.oro:active{box-shadow:0 2px 0 #b98a35}
+.btn.fantasma{background:transparent;color:var(--crema);box-shadow:none;border:1.5px solid rgba(251,243,230,.4)}
+#btnNo{transition:left .25s ease, top .25s ease, transform .25s ease}
+.respuesta{margin-top:18px;background:var(--papel);color:var(--tinta);border-radius:18px 18px 18px 6px;padding:14px 16px;text-align:left;font-size:16px;line-height:1.45;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:entra .4s ease both}
+.respuesta b{color:var(--vino-2)}
+.puntos{display:flex;gap:6px;justify-content:center;margin-top:28px}
+.puntos i{width:7px;height:7px;border-radius:50%;background:rgba(251,243,230,.25);transition:all .3s}
+.puntos i.on{background:var(--oro);width:20px;border-radius:99px}
+
+/* ---------- Calendario ---------- */
+#calendario{padding:calc(18px + var(--safe-t)) 16px calc(40px + var(--safe-b));max-width:560px;margin:0 auto}
+.cabecera{text-align:center;padding:10px 4px 18px}
+.cabecera .mini{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.chip{font-size:13px;font-weight:800;background:rgba(255,249,239,.1);border:1px solid rgba(255,249,239,.18);padding:7px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+.chip.btnchip{cursor:pointer}
+.titulo{font-family:var(--serif);font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1;letter-spacing:-.02em}
+.titulo em{font-style:italic;color:var(--rosa);display:block;font-size:.62em;font-weight:500;margin-bottom:6px;letter-spacing:0}
+.bajada{margin-top:10px;color:#e6cfc2;font-size:16px}
+.progreso{margin:16px auto 0;max-width:320px}
+.barra{height:8px;border-radius:99px;background:rgba(255,249,239,.12);overflow:hidden}
+.barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa),var(--oro));border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.progreso small{display:block;margin-top:7px;font-size:13px;color:#d9b9ae}
+
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;grid-auto-flow:dense}
+.puerta{position:relative;aspect-ratio:1/1.08;border-radius:16px;perspective:600px;outline:none}
+.puerta.ancha{grid-column:span 2;aspect-ratio:2.15/1.08}
+.puerta .cara{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.puerta .frente{background:var(--c,var(--crema));color:var(--t,var(--tinta));box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.28);transform-origin:left center}
+.puerta .frente::before{content:"";position:absolute;inset:7px;border-radius:11px;border:1.5px dashed rgba(58,22,34,.22)}
+.puerta.osc .frente::before{border-color:rgba(255,249,239,.3)}
+.puerta .num{font-family:var(--serif);font-weight:700;font-size:clamp(26px,8vw,36px);line-height:1}
+.puerta .deco{font-size:13px;margin-top:4px;opacity:.85}
+.puerta .atras{background:linear-gradient(160deg,rgba(255,249,239,.16),rgba(243,163,173,.10));border:1.5px solid rgba(233,185,95,.45);transform:rotateY(180deg);font-size:28px}
+.puerta .atras small{font-size:11px;font-weight:800;margin-top:4px;color:var(--oro-2)}
+.puerta.abierta .frente{transform:rotateY(-180deg)}
+.puerta.abierta .atras{transform:rotateY(0)}
+.puerta.cerrada .frente{filter:saturate(.35) brightness(.72)}
+.puerta.cerrada .candado{position:absolute;top:8px;right:9px;font-size:12px;opacity:.75}
+.puerta.hoy .frente{animation:latido 1.8s ease-in-out infinite}
+.puerta.hoy::after{content:"¡Hoy!";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--oro);color:var(--tinta);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.puerta.hoy.abierta::after{display:none}
+@keyframes latido{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 0 rgba(246,217,149,.7)}50%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 9px rgba(246,217,149,0)}}
+.puerta.sacude{animation:sacude .45s}
+@keyframes sacude{20%,60%{transform:translateX(-5px) rotate(-2deg)}40%,80%{transform:translateX(5px) rotate(2deg)}}
+.puerta .lazo{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:18px;z-index:2}
+
+.pie{text-align:center;margin-top:34px;color:#cfae9f;font-size:14px;line-height:1.6}
+.pie .megusto{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:22px}
+.pie .firma{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--rosa-2)}
+.pie button{text-decoration:underline;text-underline-offset:3px;color:var(--oro-2);font-weight:700;margin-top:8px}
+
+/* ---------- Anclar al inicio ---------- */
+.anclar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;background:var(--papel);color:var(--tinta);border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:520px;margin:0 auto;animation:sube .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sube{from{transform:translateY(120%)}to{transform:none}}
+.anclar h3{font-family:var(--serif);font-size:20px;margin-bottom:6px;padding-right:30px}
+.anclar p,.anclar ol{font-size:15px;line-height:1.45}
+.anclar ol{padding-left:20px;margin-top:6px}
+.anclar .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;font-size:20px;color:var(--tinta)}
+.anclar .btn{margin-top:12px;width:100%;box-shadow:0 5px 0 #b98a35}
+
+/* ---------- Modal ---------- */
+.velo{position:fixed;inset:0;z-index:50;background:rgba(20,6,12,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .3s}
+.velo.on{opacity:1}
+.hoja{width:min(560px,100%);max-height:92svh;overflow:auto;background:var(--papel);color:var(--tinta);border-radius:26px 26px 0 0;padding:26px 22px calc(26px + var(--safe-b));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.2,1);position:relative;
+  background-image:radial-gradient(rgba(107,29,54,.05) 1px,transparent 1px);background-size:14px 14px}
+.velo.on .hoja{transform:none}
+@media (min-width:640px){.velo{align-items:center}.hoja{border-radius:26px}}
+.hoja .cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(58,22,34,.07);font-size:22px;color:var(--tinta)}
+.hoja .dia{font-family:var(--serif);font-weight:700;color:var(--vino-2);font-size:15px;letter-spacing:.02em}
+.hoja .tipo{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--vino-2);background:rgba(243,163,173,.28);padding:6px 11px;border-radius:99px;margin:10px 0 12px}
+.hoja h2{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.12;margin-bottom:12px;letter-spacing:-.01em;padding-right:34px}
+.hoja p{font-size:17px;line-height:1.6;margin-bottom:12px;color:#4a2430}
+.hoja .grande{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--vino-2)}
+.hoja .firma{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--vino-2);margin-top:6px;text-align:right}
+.vale{border:2px dashed var(--vino-2);border-radius:18px;padding:18px;margin:6px 0 14px;background:linear-gradient(135deg,#fff3dc,#ffe2e6);position:relative;text-align:center}
+.vale::before,.vale::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--papel);transform:translateY(-50%)}
+.vale::before{left:-12px}.vale::after{right:-12px}
+.vale small{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vino-2)}
+.vale strong{display:block;font-family:var(--serif);font-size:24px;line-height:1.2;margin:8px 0}
+.vale span{font-size:13px;color:#7a4a55}
+.opciones{display:grid;gap:10px;margin:8px 0 12px}
+.opcion{min-height:50px;border-radius:14px;background:#fff;border:1.5px solid rgba(107,29,54,.2);padding:12px 14px;text-align:left;font-weight:700;font-size:16px;color:var(--tinta);transition:all .15s}
+.opcion:active{transform:scale(.98)}
+.opcion.sel{background:var(--rosa-2);border-color:var(--vino-2)}
+.respuesta-dia{background:var(--tinta);color:var(--crema);border-radius:16px 16px 16px 6px;padding:12px 14px;margin:4px 0 14px;font-size:16px;line-height:1.45;animation:entra .35s ease both}
+textarea{width:100%;min-height:96px;border-radius:14px;border:1.5px solid rgba(107,29,54,.25);padding:12px 14px;font:inherit;font-size:16px;color:var(--tinta);background:#fff;resize:vertical;margin:4px 0 12px}
+textarea:focus,.opcion:focus-visible,.btn:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.check{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;background:#fff;border:1.5px solid rgba(107,29,54,.15);margin-bottom:10px;font-size:16px;font-weight:700;color:var(--tinta);text-align:left}
+.check .caja{width:26px;height:26px;border-radius:8px;border:2px solid var(--vino-2);display:grid;place-items:center;flex:none;font-size:15px;color:#fff;transition:all .2s}
+.check.ok{background:#eef7f1;border-color:var(--pino-2)}
+.check.ok .caja{background:var(--pino-2);border-color:var(--pino-2)}
+.deseos{list-style:none;counter-reset:d;display:grid;gap:8px;margin:6px 0 14px}
+.deseos li{counter-increment:d;padding:10px 12px 10px 46px;background:#fff;border-radius:12px;position:relative;font-size:16px;line-height:1.35;border:1px solid rgba(107,29,54,.12)}
+.deseos li::before{content:"🍇 " counter(d);position:absolute;left:10px;top:10px;font-size:12px;font-weight:800;color:var(--vino-2)}
+.hoja .btn{width:100%;margin-top:6px}
+.hoja .btn.claro{background:var(--tinta);color:var(--crema);box-shadow:0 5px 0 #1a0910}
+.hoja .btn.claro:active{box-shadow:0 1px 0 #1a0910}
+.cancion{display:flex;gap:14px;align-items:center;background:var(--tinta);color:var(--crema);padding:14px;border-radius:18px;margin-bottom:14px}
+.disco{width:58px;height:58px;border-radius:50%;flex:none;background:radial-gradient(circle,var(--rosa) 0 18%,#1a0910 19% 22%,#3a1622 23% 100%);animation:gira 4s linear infinite;box-shadow:inset 0 0 0 6px rgba(255,255,255,.05)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cancion b{font-family:var(--serif);font-size:19px;display:block}
+.cancion span{font-size:14px;color:#e2c8bd}
+
+.toast{position:fixed;left:50%;top:calc(16px + var(--safe-t));transform:translate(-50%,-140%);background:var(--papel);color:var(--tinta);padding:12px 18px;border-radius:99px;font-weight:800;font-size:15px;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.9,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.corazon{position:fixed;z-index:70;pointer-events:none;font-size:22px;animation:vuela 1.4s ease-out forwards}
+@keyframes vuela{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--rot))}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<main class="capa">
+  <section id="intro" aria-live="polite">
+    <div class="tarjeta-intro" id="escenario"></div>
+  </section>
+
+  <section id="calendario" class="oculto">
+    <header class="cabecera">
+      <div class="mini">
+        <span class="chip" id="faltan">🎄</span>
+        <button class="chip btnchip" id="btnAnclar" type="button">📌 Anclar</button>
+      </div>
+      <h1 class="titulo"><em>El diciembre de</em>Yeneida</h1>
+      <p class="bajada">31 días, 31 sorpresitas. Una por día, sin trampa 😌</p>
+      <div class="progreso">
+        <div class="barra"><span id="barra"></span></div>
+        <small id="contador">0 de 31 abiertos</small>
+        <small id="proximo"></small>
+      </div>
+    </header>
+    <div class="rejilla" id="rejilla"></div>
+    <footer class="pie">
+      <a class="btn rosa megusto" id="meGusto" target="_blank" rel="noopener">💌 Dile a tu necio si te gustó</a>
+      <div class="firma">Hecho a mano por tu necio 🐧</div>
+      <div>Diciembre 2026 · Cero bolívares gastados (técnicamente)</div>
+      <button type="button" id="verIntro">Ver la presentación otra vez</button>
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<template id="tplPinguino">
+<svg class="pinguino" viewBox="0 0 120 130" aria-hidden="true">
+  <ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(0,0,0,.25)"/>
+  <ellipse cx="60" cy="78" rx="38" ry="44" fill="#1e1a24"/>
+  <path class="ala-i" d="M24 70 q-14 18 -6 36 q8 -6 12 -20z" fill="#1e1a24"/>
+  <path class="ala-d" d="M96 70 q14 18 6 36 q-8 -6 -12 -20z" fill="#1e1a24"/>
+  <ellipse cx="60" cy="86" rx="26" ry="32" fill="#fbf3e6"/>
+  <ellipse cx="60" cy="54" rx="27" ry="23" fill="#fbf3e6"/>
+  <g class="ojos"><circle cx="50" cy="52" r="4.2" fill="#1e1a24"/><circle cx="70" cy="52" r="4.2" fill="#1e1a24"/><circle cx="51.4" cy="50.6" r="1.4" fill="#fff"/><circle cx="71.4" cy="50.6" r="1.4" fill="#fff"/></g>
+  <ellipse cx="43" cy="61" rx="5" ry="3" fill="#f3a3ad" opacity=".85"/><ellipse cx="77" cy="61" rx="5" ry="3" fill="#f3a3ad" opacity=".85"/>
+  <path d="M54 59 h12 l-6 7z" fill="#f2a43a"/>
+  <path d="M44 120 q6 -8 14 0z M62 120 q6 -8 14 0z" fill="#f2a43a"/>
+  <path d="M30 40 q22 -34 58 -6 q-2 6 -6 8 q-24 -10 -48 2z" fill="#c8243f"/>
+  <path d="M84 36 q14 -10 18 6" stroke="#c8243f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="103" cy="44" r="6" fill="#fff"/>
+  <rect x="28" y="36" width="58" height="9" rx="4.5" fill="#fff" transform="rotate(-6 57 40)"/>
+  <path d="M60 96 c-6 -7 -14 -1 -9 5 l9 8 l9 -8 c5 -6 -3 -12 -9 -5z" fill="#e6455f"/>
+</svg>
+</template>
+
+<script>
+(() => {
+"use strict";
+
+/* ===== Configuración =====
+   WA: tu número de WhatsApp en formato internacional, solo dígitos (ej. 584121234567).
+   Si queda vacío, los botones abren WhatsApp para que ella elija tu chat. */
+const WA = "";
+const ANIO = 2026;
+const FIRMA = "— Tu necio 🐧";
+
+/* ===== Almacenamiento seguro ===== */
+const mem = {};
+const guardar = (k, v) => { mem[k] = v; try { localStorage.setItem("ady_" + k, JSON.stringify(v)); } catch (e) {} };
+const leer = (k, d) => { if (k in mem) return mem[k]; try { const v = localStorage.getItem("ady_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+
+/* ===== Fecha en Venezuela ===== */
+const params = new URLSearchParams(location.search);
+const MODO_VISTA = params.has("todo");
+function hoyCaracas() {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Caracas", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+  const g = t => +p.find(x => x.type === t).value;
+  return { y: g("year"), m: g("month"), d: g("day") };
+}
+function diaDesbloqueado() {
+  if (MODO_VISTA) return 31;
+  const h = hoyCaracas();
+  if (h.y > ANIO) return 31;
+  if (h.y === ANIO && h.m === 12) return h.d;
+  return 0;
+}
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, html = "") => { const n = document.createElement(tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (html) n.innerHTML = html; return n; };
+const waLink = t => "https://wa.me/" + (WA || "") + "?text=" + encodeURIComponent(t);
+const ytLink = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+function corazones(x, y, n = 16, set = ["💗","💖","❤️","✨","🎄","💝"]) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < n; i++) {
+    const c = el("span", { class: "corazon", "aria-hidden": "true" }, set[i % set.length]);
+    const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 140;
+    c.style.left = x + "px"; c.style.top = y + "px";
+    c.style.setProperty("--dx", Math.cos(a) * r + "px");
+    c.style.setProperty("--dy", Math.sin(a) * r - 60 + "px");
+    c.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+    c.style.animationDelay = Math.random() * .15 + "s";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1700);
+  }
+}
+const centro = n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+/* ===== Nieve ===== */
+(function nieve() {
+  const cv = $("#nieve"), cx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, copos = [];
+  const tam = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  tam(); addEventListener("resize", tam);
+  const N = reduce ? 0 : Math.min(70, Math.round(innerWidth / 7));
+  for (let i = 0; i < N; i++) copos.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25, o: Math.random() * Math.PI * 2, a: Math.random() * .5 + .35 });
+  (function loop() {
+    cx.clearRect(0, 0, W, H);
+    for (const c of copos) {
+      c.y += c.v; c.o += .01; c.x += Math.sin(c.o) * .3;
+      if (c.y > H + 5) { c.y = -5; c.x = Math.random() * W; }
+      cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 7); cx.fillStyle = `rgba(255,245,235,${c.a})`; cx.fill();
+    }
+    if (N) requestAnimationFrame(loop);
+  })();
+})();
+
+/* ===== Presentación con preguntas ===== */
+const PASOS = [
+  { pinguino: true, etiqueta: "Para ti, mi princesa", titulo: "Hola, <em>Yeneida</em>", texto: "Antes de abrir tu regalo, tengo que hacerte unas preguntitas. Responde con sinceridad (igual ya me sé las respuestas 😏).", botones: [{ t: "Ok, pregunta 🙄", c: "rosa" }] },
+  { etiqueta: "Pregunta #1", titulo: "¿Te molestas si no te hago caso?", botones: [{ t: "Sii", r: "Eso pensé. Me lo dijiste hoy a las <b>2:21 p.m.</b> y yo lo anoté 📝" }, { t: "Sí, mucho 😤", c: "rosa", r: "Ok, ok… anotado. Me lo dijiste hoy a las <b>2:21 p.m.</b> 📝" }] },
+  { etiqueta: "Pregunta #2", titulo: "¿Recuerdas qué me dijiste cuando te dije que te haría un calendario?", botones: [{ t: "«Quédate tranquilo»", r: "Exacto. Y luego remataste con: <b>«Hazme caso»</b> 💬" }, { t: "«Hazme caso»", c: "rosa", r: "Exacto. Primero <b>«No, quédate tranquilo»</b> y después <b>«Hazme caso»</b> 💬" }] },
+  { etiqueta: "Confesión", titulo: "Bueno… técnicamente <em>no te hice caso</em> 🙈", cita: "«Soy muy necio.» —yo, hoy, 11:21 a.m.", texto: "Y tú me lo confirmaste: desobediente de paso.", botones: [{ t: "Desobediente de paso 😒", c: "oro" }] },
+  { etiqueta: "En mi defensa", titulo: "Tengo argumentos, señoría", lista: ["Este calendario no costó <b>nada</b>. Cero gastos. Cumplí con lo que me pediste… más o menos 😇", "Lo hice yo, pensando en ti en cada cuadrito.", "Me pediste que cuidara el bolsillo, no que dejara de consentirte."], botones: [{ t: "Mmm ok", c: "rosa" }] },
+  { etiqueta: "Pregunta #3", titulo: "Entonces… ¿me perdonas por no hacerte caso?", perdon: true },
+  { pinguino: true, etiqueta: "Trato hecho", titulo: "Gracias, <em>princesa</em> 💗", texto: "Prometo que en todo lo demás, al final mandas tú.", sub: "(En algunas cosas 😌)", botones: [{ t: "Abrir mi calendario 🎁", c: "oro", fin: true }, { t: "🎶 Ponle música: «Una vez más»", c: "fantasma", url: ytLink("Una vez más Calle Ciega") }] }
+];
+
+function pintarPaso(i) {
+  const p = PASOS[i], esc = $("#escenario");
+  esc.innerHTML = "";
+  const w = el("div", { class: "paso" });
+  if (p.pinguino) w.appendChild($("#tplPinguino").content.cloneNode(true));
+  w.appendChild(el("span", { class: "etiqueta" }, p.etiqueta));
+  w.appendChild(el("h2", { class: "intro-titulo" }, p.titulo));
+  if (p.cita) w.appendChild(el("div", { class: "cita" }, p.cita));
+  if (p.texto) w.appendChild(el("p", { class: "intro-texto" }, p.texto));
+  if (p.sub) w.appendChild(el("p", { class: "intro-sub" }, p.sub));
+  if (p.lista) { const ul = el("ul", { class: "lista-defensa" }); p.lista.forEach((t, k) => ul.appendChild(el("li", { "data-n": k + 1 }, t))); w.appendChild(ul); }
+  const bx = el("div", { class: "botones" });
+  const siguiente = () => i + 1 < PASOS.length ? pintarPaso(i + 1) : entrarCalendario(true);
+
+  if (p.perdon) {
+    const si = el("button", { class: "btn rosa", type: "button" }, "Sí, te perdono 💗");
+    const no = el("button", { class: "btn fantasma", type: "button", id: "btnNo" }, "No");
+    let huidas = 0;
+    const huir = e => {
+      if (huidas >= 4) return;
+      e.preventDefault(); huidas++;
+      const frases = ["¿Segura? 🥺", "Piénsalo bien…", "Último chance 👀", "Bueno… sí 🥺"];
+      no.textContent = frases[huidas - 1];
+      no.style.transform = `translate(${(Math.random() * 160 - 80) | 0}px, ${(Math.random() * 90 - 20) | 0}px)`;
+      if (huidas >= 4) { no.className = "btn rosa"; no.style.transform = ""; }
+    };
+    no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") huir(e); });
+    no.addEventListener("click", e => { if (huidas < 4) huir(e); else perdonado(no); });
+    si.addEventListener("click", () => perdonado(si));
+    function perdonado(b) { corazones(...centro(b), 24); guardar("perdonado", true); setTimeout(siguiente, 900); }
+    bx.append(si, no);
+  } else {
+    p.botones.forEach(b => {
+      const btn = el("button", { class: "btn " + (b.c || ""), type: "button" }, b.t);
+      btn.addEventListener("click", () => {
+        if (b.url) { window.open(b.url, "_blank", "noopener"); return; }
+        if (b.r) {
+          bx.innerHTML = "";
+          const r = el("div", { class: "respuesta" }, b.r);
+          w.insertBefore(r, bx);
+          const s = el("button", { class: "btn oro", type: "button" }, "Siguiente →");
+          s.addEventListener("click", siguiente);
+          bx.appendChild(s); s.focus();
+        } else {
+          if (b.fin) corazones(...centro(btn), 20);
+          b.fin ? setTimeout(siguiente, 500) : siguiente();
+        }
+      });
+      bx.appendChild(btn);
+    });
+  }
+  w.appendChild(bx);
+  const pts = el("div", { class: "puntos", "aria-hidden": "true" });
+  PASOS.forEach((_, k) => pts.appendChild(el("i", k === i ? { class: "on" } : {})));
+  w.appendChild(pts);
+  esc.appendChild(w);
+  scrollTo(0, 0);
+}
+
+/* ===== Contenido de los 31 días ===== */
+const DIAS = {
+  1: { tipo: "cancion", icono: "🎶", titulo: "Empezamos tarde (por tu culpa 😌)", cancion: { t: "Una vez más", a: "Calle Ciega" }, cuerpo: ["Este cuadrito debía abrirse el 1 de diciembre… pero alguien me dijo «quédate tranquilo».", "Así que lo abres con un par de días de retraso, y con la canción que sé que te gusta. Dale play y bienvenida a tu diciembre, princesa."] },
+  2: { tipo: "razon", icono: "💌", n: 1, frase: "Te preocupas por mí incluso cuando yo no me preocupo por mí.", cuerpo: ["Me dijiste que me saltara lo de las flores porque tengo compromisos. ¿Quién hace eso? Tú. Por eso."] },
+  3: { tipo: "especial", ancha: true, icono: "🙈", titulo: "3 de diciembre: el día del «hazme caso»", cuerpo: ["Hoy me escribiste: «No, quédate tranquilo. Hazme caso.» Te pregunté si te molestabas si no te hacía caso y me dijiste «Sii».", "Bueno… aquí está la prueba de mi desobediencia. Perdóname técnicamente. Emocionalmente, no me arrepiento ni un poquito."], vale: { t: "Un día entero en el que te hago caso en TODO", v: "Válido cuando tú digas. Sin peros." } },
+  4: { tipo: "pregunta", icono: "💭", titulo: "¿Qué fue lo primero que pensaste de mí?", abierta: true, pista: "Sé sincera… aguanto (creo)." },
+  5: { tipo: "cuidado", icono: "🫖", titulo: "Hoy te toca cuidarte", cuerpo: ["No me gusta que te sientas mal. Hoy tu única tarea es esta lista. El pingüino supervisor está vigilando 🐧"], lista: ["Tomé suficiente agua 💧", "Comí a mi hora 🍽️", "Descansé un ratico 😴"] },
+  6: { tipo: "vale", icono: "🐧", titulo: "Un abrazo de pingüino", vale: { t: "Un abrazo de pingüino (de los largos, sin soltar)", v: "Como el del sticker, pero de verdad." } },
+  7: { tipo: "cancion", icono: "🎶", titulo: "Canción del día", cancion: { t: "Mi persona favorita", a: "Alejandro Sanz & Camila Cabello" }, cuerpo: ["Escúchala y adivina quién es la mía."] },
+  8: { tipo: "nota", icono: "🕯️", titulo: "Día de la Inmaculada", cuerpo: ["Hoy le pido a Dios por ti: salud, paz y que todo lo que estás construyendo salga bonito.", "Dios mediante, como decimos."] },
+  9: { tipo: "pregunta", icono: "✈️", titulo: "Si mañana pudiéramos irnos a cualquier parte del mundo, ¿a dónde me llevas?", abierta: true, pista: "Tú eliges. Yo cargo las maletas." },
+  10: { tipo: "reto", icono: "📸", titulo: "Reto del día", reto: "Mándame una foto de lo que estés viendo justo ahora. Sin filtros, sin excusas.", hecho: "Reto cumplido: ahí va la foto 📸" },
+  11: { tipo: "razon", icono: "☀️", n: 2, frase: "Tu «Buen diiiaa!» me arregla la mañana.", cuerpo: ["Así, con todas las íes."] },
+  12: { tipo: "vale", icono: "🍝", titulo: "Una cena hecha por mí", vale: { t: "Una cena hecha por mí", v: "Tú eliges el menú. Yo prometo no quemar nada (mucho)." } },
+  13: { tipo: "pregunta", icono: "🎁", titulo: "¿Cuál es tu recuerdo favorito de Navidad de cuando eras niña?", abierta: true, pista: "Quiero conocer a la Yeneida chiquita." },
+  14: { tipo: "cuidado", icono: "🌙", titulo: "Respira", cuerpo: ["Diciembre es intenso para todos. Hoy tienes permiso de no ser productiva por una hora. Yo me encargo de extrañarte mientras tanto."], lista: ["Me tomé una hora para mí 🛋️", "Dejé el teléfono un ratico 📵", "Respiré profundo tres veces 🌬️"] },
+  15: { tipo: "cancion", icono: "🫏", titulo: "Canción del día", cancion: { t: "El burrito sabanero", a: "Hugo Blanco" }, cuerpo: ["Ya empezó la temporada. Imposible no cantarla, ¿o no?"] },
+  16: { tipo: "nota", icono: "⛪", titulo: "Hoy empiezan las misas de aguinaldo", cuerpo: ["Que cada madrugada de estas te encuentre con fe, con paz… y conmigo pensándote."] },
+  17: { tipo: "reto", icono: "😊", titulo: "Reto del día", reto: "Cuéntame tres cosas que te hicieron sonreír hoy. Si una soy yo, gano puntos.", hecho: "Ahí van mis 3 sonrisas de hoy 😊" },
+  18: { tipo: "vale", icono: "🏆", titulo: "Un vale peligroso", vale: { t: "Ganar una discusión automáticamente", v: "Úsalo con sabiduría 😏" } },
+  19: { tipo: "pregunta", icono: "🫔", titulo: "La pregunta más importante del mes: ¿la hallaca de tu casa o la de la mía?", opciones: [{ t: "La de mi casa, obvio", r: "Lo sabía. Acepto la derrota… hasta que pruebes la de mi casa 😌" }, { t: "La tuya 🙄", r: "¡Lo sabía! Esto queda por escrito 📝" }, { t: "Las dos, no peleemos", r: "Diplomática. Por eso me encantas." }] },
+  20: { tipo: "razon", icono: "🔥", n: 3, frase: "Me dices las cosas de frente.", cuerpo: ["Aunque sea «desobediente de paso». Y eso me hace querer ser mejor."] },
+  21: { tipo: "nota", icono: "🌅", titulo: "El día más corto del año", cuerpo: ["Hoy el sol se va temprano. Y aun así, el día se me hace largo si no te escribo."] },
+  22: { tipo: "vale", icono: "🍿", titulo: "Tarde de película", vale: { t: "Una tarde de película", v: "Tú eliges la peli, yo pongo las cotufas y no me quejo." } },
+  23: { tipo: "pregunta", icono: "📝", titulo: "Según tú, ¿en qué cosas mando yo?", abierta: true, pista: "Me dijiste «en algunas» y necesito la lista oficial." },
+  24: { tipo: "especial", ancha: true, icono: "🌟", titulo: "Nochebuena", cuerpo: ["Pan de jamón, gaitas, familia, abrazos… y yo deseándote la noche más bonita.", "Gracias por estar en mi año. Mañana temprano abre el 25 🎁"] },
+  25: { tipo: "especial", ancha: true, icono: "🎄", titulo: "Feliz Navidad, mi princesa", carta: true, cuerpo: ["Este mes no ha sido fácil para mí y tú lo sabes. Pero entre todo eso apareciste tú, preguntándome cómo estaba, diciéndome «ten fe, todo se va a solucionar», regañándome por gastar.", "No tengo mucho para dar este diciembre, pero tengo esto: tiempo, palabras y ganas de verte sonreír. Lo hice con mis manos, cuadrito por cuadrito.", "Feliz Navidad, Yeneida. Que el Niño Jesús te llene de salud y de paz."], vale: { t: "Un regalo sorpresa", v: "Sí, otro. Ya sabes que soy necio." } },
+  26: { tipo: "razon", icono: "🙏", n: 4, frase: "Cuando te dije que era un mes difícil, me dijiste: «ten fe, todo se va a solucionar».", cuerpo: ["Y tenías razón. Ya está pasando."] },
+  27: { tipo: "reto", icono: "🎙️", titulo: "Reto del día", reto: "Mándame una nota de voz diciendo mi nombre como si estuvieras brava. Y luego otra, como si no.", hecho: "Ahí van mis dos notas de voz 🎙️" },
+  28: { tipo: "inocente", ancha: true, icono: "🤡", titulo: "¡Inocente!", cuerpo: ["Este cuadrito estaba vacío…", "Mentira 😝"], vale: { t: "Un beso por cada broma que me aguantas", v: "Acumulables." } },
+  29: { tipo: "pregunta", icono: "🗓️", titulo: "¿Qué quieres que hagamos juntos en 2027?", abierta: true, pista: "Escríbelo y lo ponemos en la agenda." },
+  30: { tipo: "cuidado", icono: "🌷", titulo: "Antes de cerrar el año", cuerpo: ["Date crédito. Has hecho mucho más de lo que crees. Estoy orgulloso de ti."], lista: ["Me felicité por algo que logré este año ✨", "Perdoné algo que me pesaba 🕊️", "Le escribí a mi necio 💬"] },
+  31: { tipo: "especial", ancha: true, icono: "🍇", titulo: "12 uvas, 12 deseos", cuerpo: ["Te dejo los míos para ti:"], deseos: ["Que tengas salud, mucha.", "Que duermas bonito.", "Que tus proyectos crezcan.", "Que te rías todos los días.", "Que tu familia esté bien.", "Que nunca te falte la fe.", "Que viajemos juntos.", "Que sigas siendo tú.", "Que me sigas regañando.", "Que yo te haga caso (a veces).", "Que diciembre 2027 nos encuentre juntos.", "Que este sea nuestro año."], cierre: "Feliz 2027, princesa." }
+};
+
+const TIPOS = { nota: "✉️ Una nota", razon: "💗 Razón", especial: "⭐ Día especial", pregunta: "💭 Pregunta del día", cuidado: "🫖 Cuídate", vale: "🎟️ Un vale", cancion: "🎶 Canción", reto: "🎯 Reto", inocente: "🤡 Día de los Inocentes" };
+const COLORES = [["#fbf3e6", "#3a1622"], ["#f3a3ad", "#3a1622"], ["#1f5140", "#fbf3e6", 1], ["#e9b95f", "#3a1622"], ["#6b1d36", "#fbf3e6", 1], ["#ffd3d8", "#3a1622"]];
+const DECO = ["❄", "✦", "♥", "✧", "❅", "★"];
+const ETIQ = { 3: "El día del «hazme caso»", 24: "Nochebuena", 25: "Navidad", 28: "Día de los Inocentes", 31: "Año Nuevo" };
+
+/* ===== Calendario ===== */
+function entrarCalendario(desdeIntro) {
+  guardar("introVisto", true);
+  $("#intro").classList.add("oculto");
+  $("#calendario").classList.remove("oculto");
+  pintarRejilla();
+  scrollTo(0, 0);
+  if (desdeIntro || !leer("anclarCerrado", false)) setTimeout(mostrarAnclar, desdeIntro ? 1400 : 2200);
+}
+
+function pintarRejilla() {
+  const r = $("#rejilla"); r.innerHTML = "";
+  const hasta = diaDesbloqueado(), abiertos = new Set(leer("abiertos", []));
+  const hoy = MODO_VISTA ? 0 : hasta;
+  for (let d = 1; d <= 31; d++) {
+    const info = DIAS[d], [c, t, osc] = COLORES[d % COLORES.length];
+    const b = el("button", { class: "puerta", type: "button", "data-dia": d });
+    if (info.ancha) b.classList.add("ancha");
+    if (osc) b.classList.add("osc");
+    b.style.setProperty("--c", info.ancha ? (d === 25 ? "#c8243f" : d === 31 ? "#e9b95f" : d === 24 ? "#1f5140" : d === 28 ? "#ffd3d8" : "#f3a3ad") : c);
+    b.style.setProperty("--t", info.ancha ? (d === 31 || d === 3 || d === 28 ? "#3a1622" : "#fbf3e6") : t);
+    if (info.ancha && d !== 31 && d !== 3 && d !== 28) b.classList.add("osc");
+    const bloqueada = d > hasta;
+    if (bloqueada) b.classList.add("cerrada");
+    if (abiertos.has(d) && !bloqueada) b.classList.add("abierta");
+    if (d === hoy) b.classList.add("hoy");
+    b.setAttribute("aria-label", `Día ${d}` + (bloqueada ? ", todavía cerrado" : abiertos.has(d) ? ", ya abierto" : ", listo para abrir"));
+    b.innerHTML = `
+      ${info.ancha ? '<span class="lazo" aria-hidden="true">🎀</span>' : ""}
+      <span class="cara frente">${bloqueada ? '<span class="candado" aria-hidden="true">🔒</span>' : ""}
+        <span class="num">${d}</span><span class="deco" aria-hidden="true">${info.ancha ? ETIQ[d] : DECO[d % DECO.length]}</span></span>
+      <span class="cara atras" aria-hidden="true">${info.icono}<small>Día ${d}</small></span>`;
+    b.addEventListener("click", () => tocarPuerta(b, d));
+    r.appendChild(b);
+  }
+  actualizarProgreso();
+  relojProximo();
+  const h = hoyCaracas();
+  const navidad = h.y === ANIO && h.m === 12 ? 25 - h.d : null;
+  $("#faltan").textContent = navidad === null ? "🎄 Diciembre" : navidad > 1 ? `🎄 Faltan ${navidad} días para Navidad` : navidad === 1 ? "🎄 ¡Mañana es Navidad!" : navidad === 0 ? "🎄 ¡Feliz Navidad!" : "✨ Feliz fin de año";
+}
+
+/* Cuenta regresiva al próximo cuadrito (medianoche en Caracas, UTC-4 todo el año) */
+let relojT;
+function relojProximo() {
+  clearInterval(relojT);
+  const pinta = () => {
+    const hasta = diaDesbloqueado(), out = $("#proximo");
+    if (MODO_VISTA || hasta >= 31) { out.textContent = ""; return; }
+    const ahora = Date.now();
+    const cct = new Date(ahora - 4 * 3600e3);
+    const sig = Date.UTC(cct.getUTCFullYear(), cct.getUTCMonth(), cct.getUTCDate() + 1) + 4 * 3600e3;
+    let s = Math.max(0, Math.round((sig - ahora) / 1000));
+    if (s === 0) { pintarRejilla(); return; }
+    const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60);
+    out.textContent = `⏳ El cuadrito ${hasta + 1} se abre en ${hh ? hh + " h " : ""}${mm} min`;
+  };
+  pinta(); relojT = setInterval(pinta, 30000);
+}
+
+function actualizarProgreso() {
+  const n = leer("abiertos", []).length;
+  $("#barra").style.width = (n / 31 * 100) + "%";
+  $("#contador").textContent = `${n} de 31 abiertos` + (n === 31 ? " · ¡Completaste diciembre! 💝" : "");
+}
+
+function tocarPuerta(b, d) {
+  const hasta = diaDesbloqueado();
+  if (d > hasta) {
+    b.classList.remove("sacude"); void b.offsetWidth; b.classList.add("sacude");
+    const f = d - Math.max(hasta, 0);
+    const msgs = [`Paciencia, princesa… faltan ${f} día${f > 1 ? "s" : ""} 🐧`, "Sin trampa 😌 este todavía no.", "Hazme caso por esta vez 😏", `Ese se abre el ${d} de diciembre ❤️`];
+    toast(msgs[d % msgs.length]);
+    return;
+  }
+  const abiertos = new Set(leer("abiertos", []));
+  const primera = !abiertos.has(d);
+  if (primera) { abiertos.add(d); guardar("abiertos", [...abiertos]); b.classList.add("abierta"); b.classList.remove("hoy"); corazones(...centro(b), 14); actualizarProgreso(); }
+  setTimeout(() => abrirHoja(d), primera ? 650 : 50);
+}
+
+/* ===== Hoja con el contenido del día ===== */
+let ultimoFoco = null;
+function abrirHoja(d) {
+  const info = DIAS[d];
+  ultimoFoco = document.activeElement;
+  const velo = el("div", { class: "velo", role: "dialog", "aria-modal": "true", "aria-label": `Día ${d}` });
+  const h = el("div", { class: "hoja" });
+  h.appendChild(el("button", { class: "cerrar", type: "button", "aria-label": "Cerrar" }, "✕"));
+  h.appendChild(el("div", { class: "dia" }, `${d} de diciembre`));
+  h.appendChild(el("span", { class: "tipo" }, info.tipo === "razon" ? `💗 Razón #${info.n} por la que me encantas` : TIPOS[info.tipo]));
+
+  if (info.tipo === "razon") {
+    h.appendChild(el("p", { class: "grande" }, `«${info.frase}»`));
+  } else if (info.titulo && info.tipo !== "vale") {
+    h.appendChild(el("h2", {}, info.titulo));
+  } else if (info.tipo === "vale") {
+    h.appendChild(el("h2", {}, info.titulo));
+  }
+  (info.cuerpo || []).forEach(t => h.appendChild(el("p", {}, t)));
+
+  if (info.cancion) {
+    h.insertBefore(el("div", { class: "cancion" }, `<div class="disco" aria-hidden="true"></div><div><b>${info.cancion.t}</b><span>${info.cancion.a}</span></div>`), h.querySelector("p"));
+    const a = el("a", { class: "btn claro", href: ytLink(info.cancion.t + " " + info.cancion.a), target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none" }, "▶ Escuchar en YouTube");
+    h.appendChild(a);
+  }
+
+  if (info.deseos) {
+    const ul = el("ul", { class: "deseos" }); info.deseos.forEach(t => ul.appendChild(el("li", {}, t))); h.appendChild(ul);
+    if (info.cierre) h.appendChild(el("p", { class: "grande" }, info.cierre));
+  }
+
+  if (info.lista) {
+    const est = leer("check" + d, []);
+    info.lista.forEach((t, k) => {
+      const c = el("button", { class: "check" + (est[k] ? " ok" : ""), type: "button", "aria-pressed": est[k] ? "true" : "false" }, `<span class="caja">${est[k] ? "✓" : ""}</span><span>${t}</span>`);
+      c.addEventListener("click", () => {
+        est[k] = !est[k]; guardar("check" + d, est);
+        c.classList.toggle("ok", est[k]); c.setAttribute("aria-pressed", est[k]); c.querySelector(".caja").textContent = est[k] ? "✓" : "";
+        if (info.lista.every((_, j) => est[j])) { corazones(...centro(c), 14); toast("¡Así me gusta! Cuidándote 💗"); }
+      });
+      h.appendChild(c);
+    });
+  }
+
+  if (info.vale) {
+    h.appendChild(el("div", { class: "vale" }, `<small>Vale por</small><strong>${info.vale.t}</strong><span>${info.vale.v}</span>`));
+    h.appendChild(el("a", { class: "btn claro", href: waLink(`Quiero canjear mi vale del ${d} de diciembre: ${info.vale.t} 🎟️`), target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none" }, "🎟️ Canjear por WhatsApp"));
+  }
+
+  if (info.reto) {
+    h.appendChild(el("p", { class: "grande" }, info.reto));
+    h.appendChild(el("a", { class: "btn claro", href: waLink(`Reto del ${d} de diciembre: ${info.hecho}`), target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none" }, "✅ Cumplir reto por WhatsApp"));
+  }
+
+  if (info.tipo === "pregunta") {
+    if (info.opciones) {
+      const prev = leer("resp" + d, null);
+      const box = el("div", { class: "opciones" });
+      const zona = el("div");
+      const marcar = k => {
+        [...box.children].forEach((x, j) => x.classList.toggle("sel", j === k));
+        zona.innerHTML = "";
+        zona.appendChild(el("div", { class: "respuesta-dia" }, info.opciones[k].r));
+        zona.appendChild(el("a", { class: "btn claro", href: waLink(`${info.titulo}\nMi respuesta: ${info.opciones[k].t}`), target: "_blank", rel: "noopener", style: "display:flex;align-items:center;justify-content:center;text-decoration:none" }, "💬 Mandarle mi respuesta"));
+      };
+      info.opciones.forEach((o, k) => { const b = el("button", { class: "opcion", type: "button" }, o.t); b.addEventListener("click", () => { guardar("resp" + d, k); marcar(k); }); box.appendChild(b); });
+      h.append(box, zona);
+      if (prev !== null) marcar(prev);
+    } else {
+      if (info.pista) h.appendChild(el("p", {}, `<i>${info.pista}</i>`));
+      const ta = el("textarea", { placeholder: "Escribe tu respuesta aquí…", "aria-label": "Tu respuesta" });
+      ta.value = leer("resp" + d, "");
+      ta.addEventListener("input", () => guardar("resp" + d, ta.value));
+      const env = el("button", { class: "btn claro", type: "button" }, "💬 Mandarle mi respuesta");
+      env.addEventListener("click", () => {
+        const v = ta.value.trim();
+        if (!v) { toast("Escribe algo primero 😌"); ta.focus(); return; }
+        window.open(waLink(`${info.titulo}\n\n${v}`), "_blank", "noopener");
+      });
+      h.append(ta, env);
+    }
+  }
+
+  h.appendChild(el("p", { class: "firma" }, FIRMA));
+  velo.appendChild(h);
+  document.body.appendChild(velo);
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => velo.classList.add("on"));
+  const cerrar = () => { velo.classList.remove("on"); document.body.style.overflow = ""; setTimeout(() => velo.remove(), 350); if (ultimoFoco) ultimoFoco.focus(); document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") cerrar(); };
+  document.addEventListener("keydown", esc);
+  velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
+  h.querySelector(".cerrar").addEventListener("click", cerrar);
+  setTimeout(() => h.querySelector(".cerrar").focus({ preventScroll: true }), 60);
+}
+
+/* ===== Anclar al inicio (PWA) ===== */
+let eventoInstalar = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); eventoInstalar = e; });
+const esStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function mostrarAnclar() {
+  if (esStandalone() || document.querySelector(".anclar")) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const c = el("div", { class: "anclar", role: "dialog", "aria-label": "Anclar a la pantalla de inicio" });
+  let html = `<button class="x" type="button" aria-label="Cerrar">✕</button><h3>📌 Ánclalo a tu inicio</h3><p>Así lo tienes a un toque cada día, como una app.</p>`;
+  if (eventoInstalar) html += `<button class="btn oro" type="button" id="instalar">Agregar a mi pantalla de inicio</button>`;
+  else if (ios) html += `<ol><li>Toca el botón <b>Compartir</b> (el cuadrito con la flecha ⬆️) abajo en Safari.</li><li>Elige <b>«Agregar a pantalla de inicio»</b>.</li><li>Toca <b>Agregar</b>. ¡Listo! 🐧</li></ol>`;
+  else html += `<ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Elige <b>«Agregar a la pantalla principal»</b> o <b>«Instalar app»</b>.</li><li>Confirma. ¡Listo! 🐧</li></ol>`;
+  c.innerHTML = html;
+  document.body.appendChild(c);
+  c.querySelector(".x").addEventListener("click", () => { guardar("anclarCerrado", true); c.remove(); });
+  const ins = c.querySelector("#instalar");
+  if (ins) ins.addEventListener("click", async () => { eventoInstalar.prompt(); try { await eventoInstalar.userChoice; } catch (e) {} eventoInstalar = null; c.remove(); guardar("anclarCerrado", true); });
+}
+$("#meGusto").href = waLink("Abrí mi calendario de diciembre… y sí, me gustó 💗 (aunque no me hiciste caso 🙄)");
+$("#btnAnclar").addEventListener("click", () => { if (esStandalone()) toast("¡Ya está anclado! 📌💗"); else mostrarAnclar(); });
+$("#verIntro").addEventListener("click", () => { $("#calendario").classList.add("oculto"); $("#intro").classList.remove("oculto"); const a = document.querySelector(".anclar"); if (a) a.remove(); pintarPaso(0); });
+
+/* ===== Arranque ===== */
+if (leer("introVisto", false) && !params.has("intro")) entrarCalendario(false);
+else pintarPaso(0);
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+})();
+</script>
+</body>
+</html>

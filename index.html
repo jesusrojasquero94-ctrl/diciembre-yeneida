@@ -14,10 +14,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeneida.qiuagency.com/">
+<meta property="og:title" content="Un detallito para ti 🎁">
+<meta property="og:description" content="Ábrelo cuando tengas un ratico. (Sí… no te hice caso 🙈)">
+<meta property="og:image" content="https://yeneida.qiuagency.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fuentes/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fuentes/nunito-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fuentes/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fuentes/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
   --noche:#2a0d18; --vino:#4d1528; --vino-2:#6b1d36;
   --crema:#fbf3e6; --papel:#fff9ef; --tinta:#3a1622;
@@ -107,7 +119,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .puerta .atras small{font-size:11px;font-weight:800;margin-top:4px;color:var(--oro-2)}
 .puerta.abierta .frente{transform:rotateY(-180deg)}
 .puerta.abierta .atras{transform:rotateY(0)}
-.puerta.cerrada .frente{filter:saturate(.35) brightness(.72)}
+.puerta.cerrada .frente{filter:saturate(.6) brightness(.82)}
 .puerta.cerrada .candado{position:absolute;top:8px;right:9px;font-size:12px;opacity:.75}
 .puerta.hoy .frente{animation:latido 1.8s ease-in-out infinite}
 .puerta.hoy::after{content:"¡Hoy!";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--oro);color:var(--tinta);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.3)}
@@ -403,7 +415,7 @@ const DIAS = {
   17: { tipo: "reto", icono: "😊", titulo: "Reto del día", reto: "Cuéntame tres cosas que te hicieron sonreír hoy. Si una soy yo, gano puntos.", hecho: "Ahí van mis 3 sonrisas de hoy 😊" },
   18: { tipo: "vale", icono: "🏆", titulo: "Un vale peligroso", vale: { t: "Ganar una discusión automáticamente", v: "Úsalo con sabiduría 😏" } },
   19: { tipo: "pregunta", icono: "🫔", titulo: "La pregunta más importante del mes: ¿la hallaca de tu casa o la de la mía?", opciones: [{ t: "La de mi casa, obvio", r: "Lo sabía. Acepto la derrota… hasta que pruebes la de mi casa 😌" }, { t: "La tuya 🙄", r: "¡Lo sabía! Esto queda por escrito 📝" }, { t: "Las dos, no peleemos", r: "Muy diplomática. Respuesta aceptada 😅" }] },
-  20: { tipo: "razon", icono: "🔥", n: 3, frase: "Me dices las cosas de frente.", cuerpo: ["Aunque sea para decirme «desobediente de paso». Eso se valora."] },
+  20: { tipo: "razon", icono: "🔥", n: 3, frase: "Me dices las cosas de frente… y con una sonrisa que se nota hasta por WhatsApp.", cuerpo: ["Aunque sea para decirme «desobediente de paso». Eso se valora."] },
   21: { tipo: "nota", icono: "🌅", titulo: "El día más corto del año", cuerpo: ["Hoy el sol se va más temprano. Buena excusa para descansar antes de tiempo, ¿no?"] },
   22: { tipo: "vale", icono: "🍿", titulo: "Recomendación de película", vale: { t: "Tú me recomiendas una película y yo la veo sin quejarme", v: "Y luego te doy mi reseña honesta 🍿" } },
   23: { tipo: "pregunta", icono: "📝", titulo: "Según tú, ¿en qué cosas mando yo?", abierta: true, pista: "Me dijiste «en algunas» y necesito la lista oficial 📝" },
@@ -499,7 +511,7 @@ function tocarPuerta(b, d) {
   }
   const abiertos = new Set(leer("abiertos", []));
   const primera = !abiertos.has(d);
-  if (primera) { abiertos.add(d); guardar("abiertos", [...abiertos]); b.classList.add("abierta"); b.classList.remove("hoy"); corazones(...centro(b), 14); actualizarProgreso(); }
+  if (primera) { try { navigator.vibrate && navigator.vibrate([18, 40, 18]); } catch (e) {} abiertos.add(d); guardar("abiertos", [...abiertos]); b.classList.add("abierta"); b.classList.remove("hoy"); corazones(...centro(b), 14); actualizarProgreso(); }
   setTimeout(() => abrirHoja(d), primera ? 650 : 50);
 }
 
@@ -622,7 +634,12 @@ $("#btnAnclar").addEventListener("click", () => { if (esStandalone()) toast("¡Y
 $("#verIntro").addEventListener("click", () => { $("#calendario").classList.add("oculto"); $("#intro").classList.remove("oculto"); const a = document.querySelector(".anclar"); if (a) a.remove(); pintarPaso(0); });
 
 /* ===== Arranque ===== */
-if (leer("introVisto", false) && !params.has("intro")) entrarCalendario(false);
+if (leer("introVisto", false) && !params.has("intro")) {
+  entrarCalendario(false);
+  const hoyN = diaDesbloqueado(), ab = new Set(leer("abiertos", []));
+  const pend = []; for (let k = 1; k <= Math.min(hoyN, 31); k++) if (!ab.has(k)) pend.push(k);
+  if (!MODO_VISTA && pend.length) setTimeout(() => toast(pend.includes(hoyN) ? (pend.length > 1 ? `¡Hola! Tienes ${pend.length} cuadritos esperando 🎁` : `¡Hola! Hoy toca el cuadrito ${hoyN} 🎁`) : `Te quedó pendiente el ${pend[0]} 👀`), 900);
+}
 else pintarPaso(0);
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
